@@ -10,6 +10,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UnitTests", "UnitTests", "{
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversiteDomain", "UniversiteDomain\UniversiteDomain.csproj", "{04181EC2-B80E-475F-9BDD-31AB9BF8E4D6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversiteDomainUnitTests", "UniversiteDomainUnitTests\UniversiteDomainUnitTests.csproj", "{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,11 +34,24 @@ Global
 		{04181EC2-B80E-475F-9BDD-31AB9BF8E4D6}.Release|x64.Build.0 = Release|Any CPU
 		{04181EC2-B80E-475F-9BDD-31AB9BF8E4D6}.Release|x86.ActiveCfg = Release|Any CPU
 		{04181EC2-B80E-475F-9BDD-31AB9BF8E4D6}.Release|x86.Build.0 = Release|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Debug|x64.Build.0 = Debug|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Debug|x86.Build.0 = Debug|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Release|x64.ActiveCfg = Release|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Release|x64.Build.0 = Release|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Release|x86.ActiveCfg = Release|Any CPU
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{04181EC2-B80E-475F-9BDD-31AB9BF8E4D6} = {40F73EBC-15AF-457D-A868-B981419E8669}
+		{1E748B32-D7FE-4DCF-AAFF-87DD0E624881} = {DBBC02FF-D837-4121-92F7-A7309A775907}
 	EndGlobalSection
 EndGlobal

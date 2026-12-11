@@ -1,42 +1,47 @@
-﻿public static bool IsValidEmail(string email)
+﻿using System.Globalization;
+using System.Text.RegularExpressions;
+
+namespace UniversiteDomain.Util;
+
+public class CheckEmail
 {
-    if (string.IsNullOrWhiteSpace(email))
-        return false;
-    try
+    public static bool IsValidEmail(string email)
     {
-        // Normalize the domain
-        email = Regex.Replace(email, @"(@)(.+)$", DomainMapper,
-            RegexOptions.None, TimeSpan.FromMilliseconds(200));
+        if (string.IsNullOrWhiteSpace(email))
+            return false;
 
-        // Examines the domain part of the email and normalizes it.
-        string DomainMapper(Match match)
+        try
         {
-            // Use IdnMapping class to convert Unicode domain names.
-            var idn = new IdnMapping();
+            email = Regex.Replace(email, @"(@)(.+)$", DomainMapper,
+                RegexOptions.None, TimeSpan.FromMilliseconds(200));
 
-            // Process domain name (throws ArgumentException on invalid)
-            string domainName = idn.GetAscii(match.Groups[2].Value);
+            string DomainMapper(Match match)
+            {
+                var idn = new IdnMapping();
 
-            return match.Groups[1].Value + domainName;
+                string domainName = idn.GetAscii(match.Groups[2].Value);
+
+                return match.Groups[1].Value + domainName;
+            }
         }
-    }
-    catch (RegexMatchTimeoutException)
-    {
-        return false;
-    }
-    catch (ArgumentException)
-    {
-        return false;
-    }
+        catch (RegexMatchTimeoutException)
+        {
+            return false;
+        }
+        catch (ArgumentException)
+        {
+            return false;
+        }
 
-    try
-    {
-        return Regex.IsMatch(email,
-            @"^[^@\s]+@[^@\s]+\.[^@\s]+$",
-            RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(250));
-    }
-    catch (RegexMatchTimeoutException)
-    {
-        return false;
+        try
+        {
+            return Regex.IsMatch(email,
+                @"^[^@\s]+@[^@\s]+\.[^@\s]+$",
+                RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(250));
+        }
+        catch (RegexMatchTimeoutException)
+        {
+            return false;
+        }
     }
 }
