@@ -3,6 +3,7 @@ using Moq;
 using UniversiteDomain.DataAdapters;
 using UniversiteDomain.Entities;
 using UniversiteDomain.UseCases.EtudiantUseCases.Create;
+using UniversiteDomain.DataAdapters.DataAdaptersFactory;
 
 namespace UniversiteDomainUnitTests;
 
@@ -43,10 +44,16 @@ public class EtudiantUnitTest
         mock.Setup(repoEtudiant=>repoEtudiant.CreateAsync(etudiantSansId)).ReturnsAsync(etudiantCree);
         
         // On crée le bouchon (un faux etudiantRepository). Il est prêt à être utilisé
-        var fauxEtudiantRepository = mock.Object;
-        
-        // Création du use case en injectant notre faux repository
-        CreateEtudiantUseCase useCase=new CreateEtudiantUseCase(fauxEtudiantRepository);
+        var mockFactory = new Mock<IRepositoryFactory>();
+
+        mockFactory.Setup(facto => facto.EtudiantRepository())
+            .Returns(mock.Object);
+
+        mockFactory.Setup(facto => facto.SaveChangesAsync())
+            .Returns(Task.CompletedTask);
+
+        CreateEtudiantUseCase useCase =
+            new CreateEtudiantUseCase(mockFactory.Object);
         // Appel du use case
         var etudiantTeste=await useCase.ExecuteAsync(etudiantSansId);
         
