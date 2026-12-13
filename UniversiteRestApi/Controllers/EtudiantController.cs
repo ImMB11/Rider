@@ -4,6 +4,7 @@ using UniversiteDomain.DataAdapters.DataAdaptersFactory;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using UniversiteDomain.Dtos;
+using UniversiteDomain.UseCases.EtudiantUseCases.Get;
 
 namespace UniversiteRestApi.Controllers
 {
@@ -20,26 +21,52 @@ namespace UniversiteRestApi.Controllers
 
         // GET api/<EtudiantController>/5
         [HttpGet("{id}")]
-        public string Get(int id)
+        public async Task<ActionResult<EtudiantDto>> GetUnEtudiant(long id)
         {
-            return "value";
+            GetEtudiantByIdUseCase uc = new GetEtudiantByIdUseCase(repositoryFactory);
+            Etudiant? etud;
+
+            try
+            {
+                etud = await uc.ExecuteAsync(id);
+            }
+            catch (Exception e)
+            {
+                ModelState.AddModelError(nameof(e), e.Message);
+                return ValidationProblem();
+            }
+
+            if (etud == null) return NotFound();
+
+            return new EtudiantDto().ToDto(etud);
         }
 
-        // Crée un nouvel étudiant sans parcours
-        // POST api/<EtudiantApi>
         // POST api/<EtudiantController>
         [HttpPost]
-        public async Task<EtudiantDto> PostAsync([FromBody] EtudiantDto etudiantDto)
+        public async Task<ActionResult<EtudiantDto>> PostAsync(
+            [FromBody] EtudiantDto etudiantDto)
         {
-            // Converstion d'un EtudiantDto sans Id en Etudiant
-            Etudiant etudiant = etudiantDto.ToEntity();
+            CreateEtudiantUseCase createEtudiantUc =
+                new CreateEtudiantUseCase(repositoryFactory);
 
-            // Création d'un étudiant
-            CreateEtudiantUseCase uc = new CreateEtudiantUseCase(repositoryFactory);
-            etudiant = await uc.ExecuteAsync(etudiant);
+            Etudiant etud = etudiantDto.ToEntity();
 
-            // Conversion de l'étudiant avec son nouvel Id en EtudiantDto
-            return new EtudiantDto().ToDto(etudiant);
+            try
+            {
+                etud = await createEtudiantUc.ExecuteAsync(etud);
+            }
+            catch (Exception e)
+            {
+                // On récupère ici les exceptions personnalisées
+                // définies dans la couche domain
+                ModelState.AddModelError(nameof(e), e.Message);
+                return ValidationProblem();
+            }
+
+            EtudiantDto dto = new EtudiantDto().ToDto(etud);
+
+            return CreatedAtAction(nameof(GetUnEtudiant),
+                new { id = dto.Id }, dto);
         }
 
         // PUT api/<EtudiantController>/5
