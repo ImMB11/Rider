@@ -98,11 +98,10 @@ public class AddNoteUseCase(IRepositoryFactory repositoryFactory)
         List<Etudiant> inscrits = await repositoryFactory
             .EtudiantRepository()
             .FindByConditionAsync(e =>
-                e.Id.Equals(idEtudiant)
+                e.Id == idEtudiant
                 && e.ParcoursSuivi != null
-                && e.ParcoursSuivi.UesEnseignees != null
-                && e.ParcoursSuivi.UesEnseignees
-                    .Any(u => u.Id.Equals(idUe)));
+                && e.ParcoursSuivi.UesEnseignees!
+                    .Any(u => u.Id == idUe));
 
         if (inscrits is { Count: 0 })
             throw new UeHorsParcoursException(
